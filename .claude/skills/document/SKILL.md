@@ -33,11 +33,11 @@ If an existing decision already covers it, do not amend it. Add a dated follow-u
 The summary links to the capture entry by heading:
 
 ```markdown
-[[project/decisions#2026-11-02 — Expo build order]]     <!-- summary -->
+[[project/decisions#2026-11-02 — Za Warudo timing]]     <!-- summary -->
 ```
 
 ```markdown
-## C-2026-11-02-01 — Expo build order                    <!-- capture -->
+## C-2026-11-02-01 — Za Warudo timing                    <!-- capture -->
 ```
 
 If the two ever disagree, the quote wins.
