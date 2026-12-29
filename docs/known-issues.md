@@ -36,6 +36,16 @@ history. Read the matching section below before touching the area.
 - **Canonical eval is one deterministic trace** (medium) — it is not a
   robustness measure.
 - **NEAT fitness does not rank fast finishers first** (medium).
+- **The level rays miss anything one tile tall** (high, `lean`, `lean_stick`, `raw`) —
+  the eight rays start 16 px above the ground, the exact top of a one-tile block. In
+  the 0130 recordings they never reported one, in 74 moments of running towards it, and
+  reported two-tile walls 87% of the time. Move them together with the next training: the shipped student
+  learned with them there. Written up in the game's `docs/technical/training.md`
+  § Lean observation.
+- **The 16 levels cannot tell a good input list from a bad one** (high) — on a level
+  left out of the training, a network with all 957 inputs presses the recorded button
+  71% of the time, and one that sees nothing of the level 72%. Build random rooms
+  before comparing lists. `tools/compare_inputs.py` still shows what can go.
 
 ## NEAT checkpoint and portfolio traps
 

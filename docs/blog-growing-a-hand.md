@@ -1,7 +1,7 @@
 # Growing a Hand
 
 Status: idea  
-Updated: 2026-10-27
+Updated: 2026-12-30
 
 ## Hook
 
@@ -88,6 +88,9 @@ Capability is not a component you attach. It is a relationship between the agent
 - These results are 1-1 only; 1-3 sensor behavior is not proven yet.
 - The 400k scratch model is still slower than the 754 control (**2.400 s vs 1.633 s**).
 - Zeroing the sensor is a distribution shift, but it is a direct causal intervention, not just a weight-correlation argument.
+- The eight rays that came after this sensor miss one-tile blocks, because the level ones start at a block's exact top
+  (`known-issues.md`). These 20 don't have that problem: they start just as high, but the flattest ones point 9 degrees
+  down and hit the block. Checked 2026-12-30.
 - The 1M checkpoint and 1-3 transfer must be checked before claiming the sensor approach wins.
 
 ## Possible outline
