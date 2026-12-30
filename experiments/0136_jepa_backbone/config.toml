@@ -1,0 +1,56 @@
+# 0136: the better JEPA of 0135 as a backbone for a new network, frozen and as a start.
+
+[experiment]
+id = "0136"
+name = "jepa_backbone"
+status = "complete; not enough"
+started = "2026-12-30"
+
+[workflow]
+name = "room_gym.backbone"
+
+[game]
+repo = "../dragon-jump-remaster"
+branch = "main"
+commit = "481ec0b9"
+allow_dirty = false
+
+[source]
+summary = "runs/0135_room_summary_three_jobs/summaries/guess-unsorted.pt"
+
+[env]
+rooms = 24000              # random rooms of seven kinds, plus the 16 levels, also mirrored
+action_repeat = 4
+button = "player"
+
+[model]
+summary = [512, 256, 32]
+on_top = [128, 128, 2]
+arms = ["frozen", "goes on learning", "the same network from nothing"]
+
+[algorithm]
+name = "ppo"
+decisions = 10000000
+dragons = 512
+n_steps = 16
+learning_rate = 0.0003
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+ent_coef = 0.01
+seed = 1
+
+[evaluation]
+new_rooms = 900
+caves = 400
+levels = 16
+win = { new_rooms = 0.9, within_decisions = 2500000 }   # written down before the result
+
+[result]
+won = false
+frozen = { new_rooms = 0.86, caves = 0.50, levels = 15 }
+goes_on_learning = { new_rooms = 0.91, caves = 0.53, levels = 16, new_rooms_90_after = 8000000 }
+from_nothing = { new_rooms = 0.87, caves = 0.48, levels = 16 }
+
+[output]
+dir = "runs/0136_jepa_backbone"

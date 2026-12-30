@@ -1408,3 +1408,14 @@ all 440 numbers, from zero for as long:                        92% / 58%
 
 Not kept. Random agents help a JEPA a lot, sorting its examples by view hurts, and learning to decide is still what makes
 a summary good. See [`../experiments/0135_room_summary_three_jobs/README.md`](../experiments/0135_room_summary_three_jobs/README.md).
+
+## A JEPA as a backbone, and finishing faster (0136 and 0137, 2026-12-30)
+
+- `0136`: a new network that starts from the better JEPA learns twice as fast as the same network from nothing, but slower
+  than the normal one with the 440 numbers. Not kept.
+- `0137`: on six levels the room AI is slower than a good player because it takes a longer way, and it never tries another
+  one. A dearer second alone changes little. Learning from its own best bold tries puts all 16 levels in gold time (13
+  before) and makes new rooms 1.5% faster. Kept as `runs/room_gym/from-his-best-tries`.
+
+See [`../experiments/0136_jepa_backbone/README.md`](../experiments/0136_jepa_backbone/README.md) and
+[`../experiments/0137_faster_by_exploring/README.md`](../experiments/0137_faster_by_exploring/README.md).

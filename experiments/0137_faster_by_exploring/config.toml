@@ -1,0 +1,67 @@
+# 0137: going on from the trained room AI with other points, and with his own best tries to learn from.
+
+[experiment]
+id = "0137"
+name = "faster_by_exploring"
+status = "complete; best tries kept, other points not"
+started = "2026-12-30"
+
+[workflow]
+name = "room_gym.points"
+
+[game]
+repo = "../dragon-jump-remaster"
+branch = "main"
+commit = "481ec0b9"
+allow_dirty = false
+
+[source]
+start = "runs/room_gym/players-button"
+
+[env]
+rooms = 24000
+action_repeat = 4
+button = "player"
+
+[reward]
+square_closer = 0.1
+finish = 5.0
+death = -2.0
+second = -0.15
+arms = ["second -0.75", "second -1.5", "dying means starting over", "starting over and second -0.75"]
+
+[exploring]
+rooms = 3000
+tries = 48
+level_tries = 512
+half_of_the_tries = ["odds evened out 3 times", "bursts of 4 to 12 random decisions"]
+kept_when_faster_by = 0.07
+kept = { rooms = 1314, moments = 73353 }
+
+[algorithm]
+name = "ppo"
+decisions = 4000000
+dragons = 512
+n_steps = 16
+learning_rate = 0.0003
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+ent_coef = 0.01
+pull = [0.3, 1.0]
+seed = 1
+
+[evaluation]
+new_rooms = 900
+caves = 400
+levels = 16
+until_through = { seconds = 30, lost_per_death = 1.0 }
+
+[result]
+kept = "his best tries, the points of today, pull 0.3"
+new_rooms = 0.946
+until_through = 5.18
+levels_in_gold = 16
+
+[output]
+dir = "runs/0137_faster_by_exploring"
