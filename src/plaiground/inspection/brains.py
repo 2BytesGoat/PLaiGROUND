@@ -20,6 +20,8 @@ class Brain:
     network: nn.Sequential
     # The game's own AI starts one look late and never gambles when it is stuck.
     from_the_game: bool = False
+    # Whether a press counts once, as for a player, or is sent again for as long as it is held.
+    players_button: bool = False
 
     @property
     def inputs(self) -> int:
@@ -37,7 +39,8 @@ def load(path: str | Path) -> Brain:
         return _from_the_game(path)
     saved = torch.load(path, map_location="cpu", weights_only=True)
     if "policy" in saved:
-        return Brain(path.parent.name, tuple(saved["inputs"]), _network(saved["policy"]))
+        return Brain(path.parent.name, tuple(saved["inputs"]), _network(saved["policy"]),
+                     players_button=saved.get("button") == "player")
     if saved.get("input_kind") == "onehot957":
         weights = {name.removeprefix("net."): value for name, value in saved["state_dict"].items()}
         return Brain(path.parent.name, ("today",), _network(weights), from_the_game=True)

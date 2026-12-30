@@ -100,6 +100,9 @@ class Rooms:
         self.maps = self.tools.inputs.Maps(self.exams.grids, "cpu")
         # The list of the AI in the game is worked out by the game itself, which takes longer.
         lean = any("today" in brain.recipe for brain in brains)
+        buttons = {brain.players_button for brain in brains}
+        if len(buttons) > 1:
+            raise SystemExit("ERROR: these AIs were trained with different buttons, so look at them one by one.")
         games = 1 if level else games or max(1, min(8, (os.cpu_count() or 4) // 2 + 1))
         self._folder = tempfile.TemporaryDirectory(prefix="plaiground-rooms.")
         folder = Path(self._folder.name)
@@ -107,7 +110,7 @@ class Rooms:
         (folder / "rooms.txt").write_text(codes, encoding="utf-8")
         self.tools.gym.prepare_copy(folder / "godot", lean)
         self.gym = self.tools.gym.Gym(folder / "godot", folder / "rooms.txt", games, 1 if level else WORLDS, lean,
-                                      gold=MADE_UP_GOLD)
+                                      gold=MADE_UP_GOLD, players_button=buttons.pop())
 
     def __enter__(self) -> Rooms:
         return self
