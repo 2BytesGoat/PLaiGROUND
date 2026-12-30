@@ -84,7 +84,8 @@ And could it do without? Three AIs each, trained from zero, rooms cleared:
 | all but the five underneath (45° to 135°) | 89.8% | 83% |
 | no feelers | 88.8% | 79% |
 
-So the AI leans on its feelers when it has them, and learns to get by on the ground lines when it does not.
+So the AI leans on its feelers when it has them. When it does not, it learns to lean harder on the rest:
+scrambling the ground costs those three 50 points instead of 35, and the squares 45 instead of 33.
 The ones underneath are redundant, although scrambling them costs 6 points. Without any, only the rooms with
 bounce pads get clearly worse. The owner keeps them all, as they reach further than the squares.
 
