@@ -37,12 +37,14 @@ Where he already presses the same nothing happens, so the decisions that lead to
 | Built into the game's `train.py` | 10M | 89.9% | 5.84 s | 16 | 16 | 56.0 s |
 | **One training, long** | 60M | **95.8%** | **4.86 s** | **16** | **16** | **54.0 s** |
 | **The same, other luck** | 60M | **95.4%** | **4.93 s** | **16** | **16** | **53.8 s** |
+| **Built into the game's `train.py`** | 60M | **95.7%** | **4.86 s** | **16** | **16** | **53.9 s** |
 | For comparison: the chain (`taught-by-scouts`) | 74M and three DQNs | 94.7% | 5.14 s | 16 | 16 | 55.2 s |
 
 - **The long one beats the chain everywhere,** after 35 minutes on the PC. In new rooms it is 4.4% faster (3.4% to 5.3%) and through the door 0.27 s
   sooner (0.12 to 0.43). Its 95.8% on the first try could still be luck.
-- **It repeated.** The second long one is 3.4% faster than the chain in new rooms (2.5% to 4.5%) and through the door 0.21 s sooner (0.03 to 0.38).
-- **Both beat a good player's best on 15 of the 16 levels** and are just as fast on 1-1: 54.0 s and 53.8 s against 61.7 s. In the real game all 16 are done on the first try, in the
+- **It repeated, twice.** In new rooms the second long one is 3.4% faster than the chain (2.5% to 4.5%) and through the door 0.21 s sooner (0.03 to 0.38), the
+  third one 4.4% (3.4% to 5.5%) and 0.28 s (0.12 to 0.44).
+- **All three beat a good player's best on 15 of the 16 levels** and are just as fast on 1-1: 53.8 s to 54.0 s against 61.7 s. In the real game all 16 are done on the first try, in the
   same times.
 - The long one had 24,000 random rooms to practise in, the short ones 6,000.
 
@@ -59,7 +61,7 @@ So it fits at the end, as a finishing touch, and not in the training.
 
 ## Decision
 
-- Kept as `runs/room_gym/one-training`, and the second one as `one-training-2`.
+- Kept as `runs/room_gym/one-training`, and the other two as `one-training-2` and `one-training-3`.
 - The game's own `tools/room_gym/train.py` trains this way now (game `main` @ `fd7ea09a`), with one command: `--inputs mix --levels
   --players-button --games 16 --steps 16 --decisions 60e6 --out <folder>`. With `--bold 0` it is PPO alone and still makes exactly the AI it made before,
   every weight the same. It keeps the state of the game for every moment of a best run and builds what he saw from that, so any list of inputs works.
