@@ -1426,3 +1426,9 @@ See [`../experiments/0136_jepa_backbone/README.md`](../experiments/0136_jepa_bac
 helped. On our 16 levels it is very good, and as a scout it found the fastest runs: the PPO learned them and does all 16 in 55.2 s, every one
 faster than a good player's best. When to use a DQN and when not: [`runbooks/when-to-use-dqn.md`](runbooks/when-to-use-dqn.md). See
 [`../experiments/0138_dqn_for_rooms/README.md`](../experiments/0138_dqn_for_rooms/README.md).
+
+## One training that does it all (0139, 2026-12-30)
+
+PPO from zero, with one dragon in four trying boldly and its own best run on every map to practise. After 60 million decisions, 35 minutes on
+the PC: 95.8% of new rooms on the first try, 4.4% faster there than the best one before, and all 16 levels in 54.0 s. Kept as
+`runs/room_gym/one-training`; a second long one is running. See [`../experiments/0139_one_training/README.md`](../experiments/0139_one_training/README.md).

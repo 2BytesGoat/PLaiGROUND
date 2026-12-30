@@ -35,6 +35,7 @@ maps it hardly knows.
 
 ## The two together
 
-Let the DQN search and the PPO play. Or better, let one PPO do both: keep its own best run on every map and practise that while it plays.
+Let the DQN search and the PPO play. Or better, let one PPO do both: a few bold dragons, and its own best run on every map to practise while
+it plays. That beat the two together ([`0139`](../../experiments/0139_one_training/README.md)).
 Not tried yet: a DQN with much more practice than 10 million decisions, a bigger network, or a memory. If one of those comes, start
 from here.

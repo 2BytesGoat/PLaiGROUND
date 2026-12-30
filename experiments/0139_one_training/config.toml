@@ -1,0 +1,64 @@
+# 0139: PPO with bold dragons and its own best run on every map to practise, in one training from zero.
+
+[experiment]
+id = "0139"
+name = "one_training"
+status = "kept; second long training running"
+started = "2026-12-30"
+
+[workflow]
+name = "room_gym.one_training"
+
+[game]
+repo = "../dragon-jump-remaster"
+branch = "main"
+commit = "27092351"
+allow_dirty = false
+
+[env]
+rooms = 24000              # 6,000 in the short ones; a fifth of the runs is on the 16 levels, also mirrored
+action_repeat = 4
+button = "player"
+
+[bold]
+share = 0.25
+odds_evened_out = [2.0, 4.0]
+bursts = "4 to 12 decisions of random presses, 8 to 40 of his own in between"
+
+[best_runs]
+kept_up_to_decisions = 240
+moments_per_step = 512
+weight = 0.3
+from_our_levels = 0.3
+only_when_faster_by = 0.03
+
+[algorithm]
+name = "ppo"
+decisions = 60000000       # 10,000,000 in the short ones
+dragons = 512
+n_steps = 16
+epochs = 4
+minibatches = 4
+learning_rate = 0.0003
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+ent_coef = 0.01
+seed = 1
+
+[evaluation]
+new_rooms = 900
+caves = 400
+levels = 16
+until_through = { seconds = 30, lost_per_death = 1.0 }
+beat = { all_16 = 55.2, new_rooms = 0.95 }   # written down before the result
+
+[result]
+new_rooms = 0.958
+caves = 0.625
+until_through = 4.86
+levels_in_gold = 16
+all_16 = 54.0
+
+[output]
+dir = "runs/0139_one_training"
