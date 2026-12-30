@@ -102,6 +102,6 @@ bounce pads get clearly worse. The owner keeps them all, as they reach further t
 ```
 
 The pictures are drawn only from the numbers the AI gets. When the dragon runs left, a new AI gets
-everything mirrored. A single moment mirrors the game picture too, a whole run does not. The game opens
-in a window for this, without sound, and the tool warns when the real run went another way than the one
-in the gym.
+everything mirrored. A single moment mirrors the game picture too, a whole run does not. The game runs
+minimised for this, without sound, and the tool warns when the real run went another way than the one in
+the gym.

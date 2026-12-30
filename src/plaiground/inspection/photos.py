@@ -1,6 +1,6 @@
 """Pictures of the real game while an AI plays a level, to put next to what the AI sees.
 
-It plays in a throwaway copy with its own save folder, without sound. A window opens for it.
+It plays in a throwaway copy with its own save folder, without sound and with its window minimised.
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def _play(brain_path: Path | None, level: str, every: int, folder: Path) -> str:
         settings = project / "project.godot"
         text = settings.read_text(encoding="utf-8")
         text = _add(text, "autoload", 'Photographer="*res://photographer.gd"')
-        settings.write_text(_add(text, "display", "window/size/no_focus=true"), encoding="utf-8")
+        settings.write_text(_add(text, "display", "window/size/no_focus=true\nwindow/size/mode=1"), encoding="utf-8")
         env = {**os.environ, "HOME": work, "XDG_DATA_HOME": work, "APPDATA": work,
                "PHOTO_EVERY": str(every), "PHOTO_FOLDER": str(folder.resolve())}
         command = [godot, "--path", str(project), "--ai", f"--level={level}", "--audio-driver", "Dummy",

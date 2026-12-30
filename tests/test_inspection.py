@@ -137,6 +137,13 @@ class PicturesTest(unittest.TestCase):
         self.assertEqual(tuple(seen[2 * 32, 5 * 32]), pictures.WHITE)
         self.assertNotEqual(tuple(seen[2 * 32, 6 * 32]), pictures.WHITE)
 
+    def test_feelers_that_were_left_out_leave_a_gap(self) -> None:
+        degrees = {"rays 16 12 3 13": [0, 22.5, 45, 315, 337.5], "rays 4 4": [0, 90, 180, 270]}
+        for recipe, angles in degrees.items():
+            block = split([recipe], lambda _entry: 3 * len(angles))[0]
+            self.assertEqual(len(block.parts), len(angles))
+            np.testing.assert_allclose(np.degrees(pictures._angles(block)), angles)
+
     def test_only_the_parts_that_cost_rooms_stand_out(self) -> None:
         blocks = split(["rays 4 4"], lambda _entry: 12)
         # Only the feeler that points straight down costs anything. Two squares out, it is the thick one.

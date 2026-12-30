@@ -223,9 +223,9 @@ def _draw_rays(panel: Panel, block: Block, values: np.ndarray, _place: tuple) ->
 
 
 def _angles(block: Block) -> np.ndarray:
-    """Feelers start straight ahead and turn down."""
-    count = block.numbers[0] if block.numbers else TODAY_RAYS
-    return np.arange(len(block.parts)) * 2 * np.pi / count
+    """Feelers start straight ahead and turn down. "rays 16 12 3 13" leaves out numbers 3 to 13."""
+    count, _reach, first, last = (*block.numbers, 1, 0)[:4] if block.numbers else (TODAY_RAYS, 0, 1, 0)
+    return np.array([number for number in range(count) if not first <= number <= last]) * 2 * np.pi / count
 
 
 def _fading_line(panel: Panel, start: np.ndarray, end: np.ndarray) -> None:
