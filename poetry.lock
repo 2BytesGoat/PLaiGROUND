@@ -2039,6 +2039,24 @@ docs = ["myst-parser", "pydata-sphinx-theme", "sphinx", "sphinxcontrib-github-al
 test = ["pep440", "pre-commit", "pytest", "testpath"]
 
 [[package]]
+name = "neat-python"
+version = "2.0.0"
+description = "A NEAT (NeuroEvolution of Augmenting Topologies) implementation"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "neat_python-2.0.0-py3-none-any.whl", hash = "sha256:4ba18bec7b1d1dfa659348e28156f36007ebc111d46eb4ddc07a128377b459f7"},
+    {file = "neat_python-2.0.0.tar.gz", hash = "sha256:fcfb5020aa3df5c12638865296589159939db08e9aa4191d9cf4e5b242a5d9cf"},
+]
+
+[package.extras]
+all = ["neat-python[dev,docs,examples]"]
+dev = ["coveralls (>=3.0)", "pytest (>=7.0)", "pytest-cov (>=4.0)"]
+docs = ["sphinx (>=7.0)", "sphinx-copybutton (>=0.5)", "sphinx-design (>=0.6)", "sphinx_rtd_theme (>=3.0)"]
+examples = ["gizeh", "graphviz", "gymnasium[box2d,mujoco]", "matplotlib", "moviepy", "numpy", "pygame"]
+
+[[package]]
 name = "nest-asyncio"
 version = "1.6.0"
 description = "Patch asyncio to allow nested event loops"
@@ -4389,4 +4407,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13"
-content-hash = "c9478896e26ed51c6f2d8b0fd7b03f572b032165f95e18b5c16a60419e86577a"
+content-hash = "da2ed663b09d86f935aabc0216475136883e0a4634b71f8876fa7094da322f41"

@@ -90,6 +90,8 @@ The game source lives in a sibling repository:
 | `src/plaiground/models/` | Declared lean v1 model: `LeanMLP` 512×512 + SB3 policy kwargs. |
 | `tools/level.py` | `data` (route tiers/pools) and `status` (per-level view). |
 | `tools/evaluate.py` | Shared PPO/DQN evaluation entry point. |
+| `tools/inspect_ai.py` | Which inputs an AI uses, what goes on inside, and pictures of what it sees; how to read it: [`docs/runbooks/which-inputs-matter.md`](docs/runbooks/which-inputs-matter.md). |
+| `src/plaiground/inspection/` | The parts of `tools/inspect_ai.py`. Borrows the test rooms from the game repo's `tools/room_gym`. |
 | `tools/extract_route_starts.py` | NEAT checkpoint -> clean-start DQN pool. |
 | `tools/brief.py` | Compact repo/run status behind `make brief` and `make run`. |
 | `tools/search.py` | Bounded text search behind `make search`; skips generated dirs and binaries. |

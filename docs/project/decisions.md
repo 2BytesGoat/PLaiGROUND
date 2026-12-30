@@ -26,3 +26,18 @@ becoming machine-specific. `make brief` and `make run` remain the run view.
 
 **Evidence.** [C-2026-11-02-01](../meta/capture/2026-11-02.md#c-2026-11-02-01)
 — the owner asked for repo-brief here and chose the full swap.
+
+## 2026-12-30 — One tool to look at any AI
+
+**Context.** To find out whether the new AI needs its downward feelers, three throwaway scripts
+scrambled its inputs, read its connections and drew what it sees. The owner expects to use them more
+often and asked for them here, and generic.
+
+**Decision.** `tools/inspect_ai.py` does all three, for every AI trained in the game's room gym and
+for the AI in the game. It works on blocks of inputs, so a new block needs no change here. The rooms
+and the gym stay in the game repo, because they run the game's own code; this repo borrows them.
+
+**Tradeoff.** AIs that read other lists, such as the old 58 or 188 values, cannot be looked at:
+the room gym does not make those. The tool says so.
+
+**Evidence.** [C-2026-12-30-01](../meta/capture/2026-12-30.md#c-2026-12-30-01).

@@ -14,16 +14,20 @@
     "index": "docs/index.md",
     "languages": [
         {
-            "files": 175,
+            "files": 177,
             "language": "markdown"
         },
         {
-            "files": 158,
+            "files": 168,
             "language": "python"
         },
         {
             "files": 1,
             "language": "shell"
+        },
+        {
+            "files": 1,
+            "language": "gdscript"
         }
     ],
     "manifests": [
@@ -32,7 +36,8 @@
     "open_work": [],
     "parsers": [
         ".md",
-        ".py"
+        ".py",
+        ".gd"
     ],
     "source_root": "src/plaiground",
     "source_roots": [
@@ -42,7 +47,7 @@
     "test_dirs": [
         "tests"
     ],
-    "total_files": 505
+    "total_files": 518
 },
   "judgments": {
     "decisions": "",

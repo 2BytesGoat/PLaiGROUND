@@ -29,6 +29,7 @@ uv pip install --python .venv/bin/python -e . --no-deps
 | `src/plaiground/algorithms/reinforcement/` | Thin PPO/DQN/Double-DQN adapters (`ppo.py`, `dqn.py`, `ddqn.py`). |
 | `src/plaiground/algorithms/supervised/` | Reserved for behavior cloning, DAgger, and distillation workflows. |
 | `src/plaiground/evaluation/` | Shared deterministic evaluator (`rollout.py`). |
+| `src/plaiground/inspection/` | Looking at a trained AI: its blocks of inputs, scrambling them, reading its connections, and drawing what it sees. |
 | `src/plaiground/experiments/` | Experiment TOML loading, run resolution (`runner.py`), and provenance capture. |
 | `src/plaiground/legacy/` | Notebook/course compatibility path; not used by clean-start training. |
 
@@ -46,6 +47,7 @@ uv pip install --python .venv/bin/python -e . --no-deps
 | `scripts/reinforcement/03_ddqn.py` | Double-DQN train from an experiment manifest. |
 | `tools/level.py` | Route tiers, filtered pools, eval union, and per-level status. |
 | `tools/evaluate.py` | Shared PPO/DQN canonical + start-set evaluation. |
+| `tools/inspect_ai.py` | Which inputs an AI uses, what goes on inside, and pictures of what it sees. |
 | `tools/brief_adapter.py` | repo-brief structure: sources, open work, front doors. |
 | `tools/brief.py` | Repo/run status behind `make brief` and `make run`. |
 | `tools/extract_route_starts.py` | NEAT checkpoint -> clean-start DQN pool. |

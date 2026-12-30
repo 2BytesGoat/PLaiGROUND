@@ -34,6 +34,7 @@ development/research repo, not part of the shipped game.
 | Understand the PPO timeout and start-pool root cause | [`audit/2026-10-28-ppo-timeout-root-cause.md`](audit/2026-10-28-ppo-timeout-root-cause.md) |
 | Understand the lean 188-value state decision | [`audit/2026-10-28-lean-state-encoding.md`](audit/2026-10-28-lean-state-encoding.md) |
 | Follow the full new-level pipeline (NEAT → expert → evaluate → repair) | [`runbooks/new-level.md`](runbooks/new-level.md) |
+| Find out which inputs an AI uses, or draw what it sees | [`runbooks/which-inputs-matter.md`](runbooks/which-inputs-matter.md) → `tools/inspect_ai.py` |
 | See the selected expert and gate for each level | [`reference/level-ledger.md`](reference/level-ledger.md) |
 | Follow the NEAT-only discovery branches | [`audit/2026-10-29-level-transfer-playbook.md`](audit/2026-10-29-level-transfer-playbook.md) |
 | Understand the NEAT fitness / reward bias finding | [`audit/2026-10-29-reward-fitness-audit.md`](audit/2026-10-29-reward-fitness-audit.md) |
@@ -151,6 +152,7 @@ map's structure is stale.
 | `src/plaiground/experiments/runner.py` | Config -> run paths and common CLI. |
 | `tools/level.py` | Route-tier classification, filtered pools, eval union, and per-level status. |
 | `tools/evaluate.py` | Shared PPO/DQN evaluation entry point. |
+| `tools/inspect_ai.py` | Which inputs an AI uses, what goes on inside, and pictures of what it sees. |
 | `tests/` | Protocol, preprocessing, model, runner, evaluation, route, pool, and experiment tests. |
 | `runs/` | Generated artifacts (gitignored): checkpoints, eval summaries, logs, per-run userdata. |
 | `archive/2026-10-27-cleanup/` | Historical scripts/runs/docs. Start at its `README.md`. |
