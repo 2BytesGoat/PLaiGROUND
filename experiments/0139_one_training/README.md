@@ -1,7 +1,7 @@
 # 0139: one training that explores and learns from its own best runs
 
-Status: **kept, the best room AI so far**; a second long training with other luck is running  
-Date: 2026-12-30  
+Status: **kept, the best room AI so far.** It repeated, and the game's `tools/room_gym/train.py` trains this way now  
+Date: 2026-12-30 to 31  
 Game: `main` @ `27092351` (its room gym, `tools/room_gym`). This repo: `neat` @ `f92669b`  
 Parents: [`0137`](../0137_faster_by_exploring/README.md), [`0138`](../0138_dqn_for_rooms/README.md)
 
@@ -34,12 +34,16 @@ Where he already presses the same nothing happens, so the decisions that lead to
 | Without the two additions | 10M | 91.7% | 6.06 s | 15 | 11 | misses 1-15 |
 | **One training** | 10M | 90.1% | 5.80 s | 16 | 16 | 56.3 s |
 | The same, other luck | 10M | 90.6% | 5.83 s | 16 | 15 | 59.6 s |
+| Built into the game's `train.py` | 10M | 89.9% | 5.84 s | 16 | 16 | 56.0 s |
 | **One training, long** | 60M | **95.8%** | **4.86 s** | **16** | **16** | **54.0 s** |
+| **The same, other luck** | 60M | **95.4%** | **4.93 s** | **16** | **16** | **53.8 s** |
 | For comparison: the chain (`taught-by-scouts`) | 74M and three DQNs | 94.7% | 5.14 s | 16 | 16 | 55.2 s |
 
 - **The long one beats the chain everywhere,** after 35 minutes on the PC. In new rooms it is 4.4% faster (3.4% to 5.3%) and through the door 0.27 s
   sooner (0.12 to 0.43). Its 95.8% on the first try could still be luck.
-- **It beats a good player's best on all 16 levels:** 54.0 s against 62.0 s. In the real game all 16 are done on the first try, in the same times.
+- **It repeated.** The second long one is 3.4% faster than the chain in new rooms (2.5% to 4.5%) and through the door 0.21 s sooner (0.03 to 0.38).
+- **Both beat a good player's best on all 16 levels:** 54.0 s and 53.8 s against 62.0 s. In the real game all 16 are done on the first try, in the
+  same times.
 - The long one had 24,000 random rooms to practise in, the short ones 6,000.
 
 ## Checkpoints
@@ -55,6 +59,9 @@ So it fits at the end, as a finishing touch, and not in the training.
 
 ## Decision
 
-- Kept as `runs/room_gym/one-training`. Next it goes into the game's own `tools/room_gym/train.py`, once the second long one repeats it.
+- Kept as `runs/room_gym/one-training`, and the second one as `one-training-2`.
+- The game's own `tools/room_gym/train.py` trains this way now (game `main` @ `fd7ea09a`), with one command: `--inputs mix --levels
+  --players-button --games 16 --steps 16 --decisions 60e6 --out <folder>`. With `--bold 0` it is PPO alone and still makes exactly the AI it made before,
+  every weight the same. It keeps the state of the game for every moment of a best run and builds what he saw from that, so any list of inputs works.
 
 Logs, scripts and brains: `runs/0139_one_training` (not committed). Exact numbers: [`config.toml`](config.toml).

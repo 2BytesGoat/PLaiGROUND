@@ -3,7 +3,7 @@
 [experiment]
 id = "0139"
 name = "one_training"
-status = "kept; second long training running"
+status = "kept; repeated; built into the game's train.py"
 started = "2026-12-30"
 
 [workflow]
@@ -44,7 +44,7 @@ gamma = 0.99
 gae_lambda = 0.95
 clip_range = 0.2
 ent_coef = 0.01
-seed = 1
+seed = [1, 2]
 
 [evaluation]
 new_rooms = 900
@@ -53,12 +53,12 @@ levels = 16
 until_through = { seconds = 30, lost_per_death = 1.0 }
 beat = { all_16 = 55.2, new_rooms = 0.95 }   # written down before the result
 
-[result]
-new_rooms = 0.958
-caves = 0.625
-until_through = 4.86
-levels_in_gold = 16
-all_16 = 54.0
+[result]                   # the two long ones
+new_rooms = [0.958, 0.954]
+caves = [0.625, 0.623]
+until_through = [4.86, 4.93]
+levels_in_gold = [16, 16]
+all_16 = [54.0, 53.8]
 
 [output]
 dir = "runs/0139_one_training"

@@ -1386,6 +1386,6 @@ Kept so old links resolve. `context` ignores these unless asked with `--archived
 - `docs/known-issues.md:711` [Known issues] 1-14 canonical requires legacy held-jump semantics
 - `docs/known-issues.md:722` [Known issues] Student hold timing and mid-air powerups
 - `docs/known-issues.md:747` [Known issues] 7x7 grid encoder diagnostic
-- `docs/now.md:102` [Next 3] Trace the exported student in game vs Python on 1-8, 1-12, 1-14, plus
-- `docs/now.md:106` [Next 3] Add temporal features and powerup demonstrations in one retrain. Add
-- `docs/now.md:111` [Next 3] Keep canonical 16/16 as the regression gate. Do not overwrite the
+- `docs/now.md:103` [Next 3] Trace the exported student in game vs Python on 1-8, 1-12, 1-14, plus
+- `docs/now.md:107` [Next 3] Add temporal features and powerup demonstrations in one retrain. Add
+- `docs/now.md:112` [Next 3] Keep canonical 16/16 as the regression gate. Do not overwrite the

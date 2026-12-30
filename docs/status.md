@@ -1431,4 +1431,5 @@ faster than a good player's best. When to use a DQN and when not: [`runbooks/whe
 
 PPO from zero, with one dragon in four trying boldly and its own best run on every map to practise. After 60 million decisions, 35 minutes on
 the PC: 95.8% of new rooms on the first try, 4.4% faster there than the best one before, and all 16 levels in 54.0 s. Kept as
-`runs/room_gym/one-training`; a second long one is running. See [`../experiments/0139_one_training/README.md`](../experiments/0139_one_training/README.md).
+`runs/room_gym/one-training`. A second one with other luck did as well (95.4%, 53.8 s), so the game's `tools/room_gym/train.py` trains this
+way now. See [`../experiments/0139_one_training/README.md`](../experiments/0139_one_training/README.md).

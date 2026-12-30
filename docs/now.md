@@ -1,6 +1,6 @@
 # Now
 
-**Updated:** 2026-12-30
+**Updated:** 2026-12-31
 
 > **Since 2026-12-30:** the next AI for the game learns in random rooms instead of level by level. That
 > happens in the game repo, in `tools/room_gym`, and the trained ones are in `runs/room_gym/` here (not
@@ -11,7 +11,8 @@
 > ([`0137`](../experiments/0137_faster_by_exploring/), `runs/room_gym/from-his-best-tries`). A DQN is not better in new rooms but a good scout, and
 > its best runs made the best one so far ([`0138`](../experiments/0138_dqn_for_rooms/), `runs/room_gym/taught-by-scouts`).
 > When to use a DQN: [`runbooks/when-to-use-dqn.md`](runbooks/when-to-use-dqn.md). The best now is one training that
-> explores and learns from its own best runs by itself ([`0139`](../experiments/0139_one_training/), `runs/room_gym/one-training`). The rest of this page is
+> explores and learns from its own best runs by itself ([`0139`](../experiments/0139_one_training/), `runs/room_gym/one-training`), and the game's
+> `tools/room_gym/train.py` trains every new one this way. The rest of this page is
 > from 2026-10-31 and about the AI that is in the game now.
 
 **Repo:** branch `neat` @ `fc747ea` (dirty: untracked
