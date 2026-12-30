@@ -1,0 +1,80 @@
+# 0135: one small summary of the level around the dragon, learned from good, sloppy and random play.
+#
+# The rooms, the recorded play and the PPO come from the game's room gym (tools/room_gym in the game repo), on the PC
+# with two graphics cards. The scripts of this trial are next to its output, in runs/0135_room_summary_three_jobs/scripts.
+
+[experiment]
+id = "0135"
+name = "room_summary_three_jobs"
+status = "complete; not kept"
+started = "2026-12-30"
+
+[workflow]
+name = "room_gym.summary"
+
+[game]
+repo = "../dragon-jump-remaster"
+branch = "main"
+commit = "154dd08f"
+allow_dirty = false
+
+[env]
+rooms = 24000              # random rooms of seven kinds, plus the 16 levels, also mirrored
+action_repeat = 4          # 15 decisions a second
+button = "player"          # a press counts once; holding does not jump again
+
+[play]
+teacher = "runs/room_gym/players-button"
+moments = 1519039          # 28 hours
+who = ["good", "good with bursts of random presses", "random"]   # a third each
+random_nerves = [0.08, 0.2, 0.35, 0.5]                            # chance to change the button at every decision
+
+[examples]
+sorted_by = "the 49 squares around him"   # 169,571 different views; every view has the same chance
+by_view = 0.667
+ends_soon = 0.333          # two thirds of these are deaths, one third finishes
+ahead = [1, 2, 4, 8]       # guess the moment this many decisions later
+
+[observation]
+window = "5 behind, 14 ahead, 8 up and down (20 by 17 squares, 6 numbers each)"
+level = 2052               # squares and the way to the exit: these go into the summary
+himself = 11               # speed, touching, button, jumps left: these go past it
+
+[model]
+summary = [512, 256, 32]   # ReLU, and a normalised output
+on_top = [128, 128, 2]
+guesser = [512, 512]
+follow_ups = ["128 numbers", "not frozen", "random agents and sorting one at a time", "the main test without sorting"]
+
+[summary]
+steps = 20000
+batch_size = 3072
+optimizer = "AdamW, one cycle up to 0.0015"
+jobs = ["decide like the teacher", "guess the next summary (JEPA, with SIGReg at 0.01)", "guess dead, done and the points still to come"]
+
+[algorithm]
+name = "ppo"               # on top of the summary, from zero
+decisions = 10000000
+dragons = 512
+n_steps = 16
+learning_rate = 0.0003
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+ent_coef = 0.01
+seed = 1
+
+[evaluation]
+new_rooms = 900            # never practised
+caves = 400
+levels = 16
+beat = { new_rooms = 0.95, caves = 0.60 }   # written down before the result
+
+[result]
+kept = false
+best_frozen = { summary = "only decide, not sorted by view", new_rooms = 0.93, caves = 0.58, levels = 16 }
+three_jobs = { new_rooms = 0.89, caves = 0.54, levels = 16 }
+three_jobs_not_sorted = { new_rooms = 0.93, caves = 0.56, levels = 16 }
+
+[output]
+dir = "runs/0135_room_summary_three_jobs"

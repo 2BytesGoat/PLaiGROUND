@@ -1392,3 +1392,19 @@ Negative follow-ups in the same session:
 `scripts/supervised/03_distill_student.py` gained opt-in `--freeze-trunk`,
 `--anchor-student`, `--anchor-weight`, and `--anchor-skip-level` flags for these
 repairs. Defaults are unchanged.
+
+## One small summary of what the AI sees (0135, 2026-12-30)
+
+The AI for random rooms sees 440 numbers. The trial squeezed the 2,052 numbers of a bigger window into 32 that stay
+frozen, with 28 hours of good, sloppy and random play, and let a new network learn on top of them. The rule was written
+down first: beat 95% of new rooms and 60% of the caves.
+
+```text
+three jobs (decide, guess the next moment, guess the points):  89% / 54%, not sorted 93% / 56%
+only decide:                                                   92% / 57%, not sorted 93% / 58%
+only guess (a JEPA):                                           74% / 44%
+all 440 numbers, from zero for as long:                        92% / 58%
+```
+
+Not kept. Random agents help a JEPA a lot, sorting its examples by view hurts, and learning to decide is still what makes
+a summary good. See [`../experiments/0135_room_summary_three_jobs/README.md`](../experiments/0135_room_summary_three_jobs/README.md).

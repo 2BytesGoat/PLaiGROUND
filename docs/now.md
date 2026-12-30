@@ -5,7 +5,8 @@
 > **Since 2026-12-30:** the next AI for the game learns in random rooms instead of level by level. That
 > happens in the game repo, in `tools/room_gym`, and the trained ones are in `runs/room_gym/` here (not
 > committed). This repo looks at them: `tools/inspect_ai.py` tells which inputs an AI uses and draws what
-> it sees ([`runbooks/which-inputs-matter.md`](runbooks/which-inputs-matter.md)). The rest of this page is
+> it sees ([`runbooks/which-inputs-matter.md`](runbooks/which-inputs-matter.md)). Squeezing its inputs into 32 frozen
+> numbers did not beat the normal ones ([`0135`](../experiments/0135_room_summary_three_jobs/)). The rest of this page is
 > from 2026-10-31 and about the AI that is in the game now.
 
 **Repo:** branch `neat` @ `fc747ea` (dirty: untracked
