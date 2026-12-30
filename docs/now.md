@@ -8,7 +8,10 @@
 > it sees ([`runbooks/which-inputs-matter.md`](runbooks/which-inputs-matter.md)). Squeezing its inputs into 32 frozen
 > numbers did not beat the normal ones ([`0135`](../experiments/0135_room_summary_three_jobs/)), and a JEPA is no faster start
 > ([`0136`](../experiments/0136_jepa_backbone/)). Learning from its own best tries makes it faster, on our levels most
-> ([`0137`](../experiments/0137_faster_by_exploring/), `runs/room_gym/from-his-best-tries`). Next is a DQN that explores by map. The rest of this page is
+> ([`0137`](../experiments/0137_faster_by_exploring/), `runs/room_gym/from-his-best-tries`). A DQN is not better in new rooms but a good scout, and
+> its best runs made the best one so far ([`0138`](../experiments/0138_dqn_for_rooms/), `runs/room_gym/taught-by-scouts`).
+> When to use a DQN: [`runbooks/when-to-use-dqn.md`](runbooks/when-to-use-dqn.md). Next is one training that explores and learns from its
+> own best runs by itself. The rest of this page is
 > from 2026-10-31 and about the AI that is in the game now.
 
 **Repo:** branch `neat` @ `fc747ea` (dirty: untracked

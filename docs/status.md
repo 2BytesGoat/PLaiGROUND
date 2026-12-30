@@ -1419,3 +1419,10 @@ a summary good. See [`../experiments/0135_room_summary_three_jobs/README.md`](..
 
 See [`../experiments/0136_jepa_backbone/README.md`](../experiments/0136_jepa_backbone/README.md) and
 [`../experiments/0137_faster_by_exploring/README.md`](../experiments/0137_faster_by_exploring/README.md).
+
+## Double DQN for the room AI (0138, 2026-12-30)
+
+15 trainings from zero. On new rooms a DQN gets 83% to 93% and the trained PPO 95%, and no change to its memory or to how it explores
+helped. On our 16 levels it is very good, and as a scout it found the fastest runs: the PPO learned them and does all 16 in 55.2 s, every one
+faster than a good player's best. When to use a DQN and when not: [`runbooks/when-to-use-dqn.md`](runbooks/when-to-use-dqn.md). See
+[`../experiments/0138_dqn_for_rooms/README.md`](../experiments/0138_dqn_for_rooms/README.md).
