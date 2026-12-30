@@ -42,7 +42,7 @@ Where he already presses the same nothing happens, so the decisions that lead to
 - **The long one beats the chain everywhere,** after 35 minutes on the PC. In new rooms it is 4.4% faster (3.4% to 5.3%) and through the door 0.27 s
   sooner (0.12 to 0.43). Its 95.8% on the first try could still be luck.
 - **It repeated.** The second long one is 3.4% faster than the chain in new rooms (2.5% to 4.5%) and through the door 0.21 s sooner (0.03 to 0.38).
-- **Both beat a good player's best on all 16 levels:** 54.0 s and 53.8 s against 62.0 s. In the real game all 16 are done on the first try, in the
+- **Both beat a good player's best on 15 of the 16 levels** and are just as fast on 1-1: 54.0 s and 53.8 s against 61.7 s. In the real game all 16 are done on the first try, in the
   same times.
 - The long one had 24,000 random rooms to practise in, the short ones 6,000.
 

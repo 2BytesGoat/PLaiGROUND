@@ -48,8 +48,8 @@ from zero, 8 minutes each on the PC. "And" is a second training with other luck.
 - **On our levels it is very good.** With its best runs kept it has all 16 in gold time after 8 minutes, and it found the way on
   1-7 and 1-10 that no other AI had found.
 - **As a scout it made the best AI so far.** Three of these DQNs tried our levels 38,400 times in 2 minutes. The trained PPO learned their
-  fastest runs in 4 million decisions: 55.2 s for all 16, faster than a good player's best on every one of them, and as good as
-  before on new rooms. It is kept as `runs/room_gym/taught-by-scouts`.
+  fastest runs in 4 million decisions: 55.2 s for all 16, faster than a good player's best on 15 of them and as fast on 1-1, and as
+  good as before on new rooms. It is kept as `runs/room_gym/taught-by-scouts`.
 
 Not tried: more than 10 million decisions, a bigger network, or a memory of what happened before.
 
